@@ -1,1 +1,8 @@
-Under Construction
+![](https://github.com/spotify/mobius/wiki/mobius-logo.png)
+
+Mobius is a functional reactive framework for managing state evolution and side-effects.
+
+Mobius.swift is the Swift and Apple ecosystem focused implementation of the original Mobius Java framework.
+
+To learn more, start with reading the [Concepts](Concepts) overview.
+
