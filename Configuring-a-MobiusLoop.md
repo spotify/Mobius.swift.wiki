@@ -38,7 +38,7 @@ Consider an event source as an effect handler without incoming effect objects an
 
 You must be careful if you implement the `EventSource` interface directly. It has the same requirements as effect handlers, that is, it must release resources and stop emitting events when it is disposed.
 
-### `logger(...)`
+### `withLogger(...)`
 The `MobiusLoop.Logger` interface enables you to inspect what the init and update functions are doing. Every event, effect, and model change in the loop will go through the logger, so if there are any issues with your loop, the logs tells you what state the loop was in when the problem happened, and how it got there. Because of the usefulness of loggers, we recommended that you always set one in debug builds. The `MobiusExtras` package contains a readymade logger called `ConsoleLogger`.
 
 ### `withEventQueue(...)` / `withEffectQueue(...)`
