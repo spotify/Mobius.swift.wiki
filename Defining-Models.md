@@ -35,7 +35,7 @@ struct Model {
 
 > Note: You might end up with a lot fields that can be `nil`. There can also be invalid state combinations (in the case above, both loaded and error can be true at the same time), or cases with both data and an error message. This is of course an exaggerated case, but when you approach this end of the spectrum, you might get more special cases that must be handled carefully.
 
-This kind of model tends to be easier to modify than the previous approach when requirements change and new states are required, and it is a lot easier to create new versions of model objects from old ones, especially if you use `AutoValue`'s `toBuilder()` in Java.
+This kind of model tends to be easier to modify than the previous approach when requirements change and new states are required, and it is a lot easier to create new versions of model objects from old ones.
 
 It is often advantageous to start with this kind of model, as it is the most straightforward one to create and the easiest one to evolve as requirements change.
 
@@ -63,7 +63,7 @@ Note that this isn’t necessarily a perfect model: for example, maybe the waiti
 
 The hybrid provides a more flexible model that is easier to modify when requirements change, and you’re still avoiding most edge cases (for example, in this version data is never `nil`, and you can’t have both data and an error message).
 
-## Some useful tricks for model objects (Swift)
+## Some useful tricks for model objects
 Since model objects are supposed to be immutable, you need to create new ones whenever you want to change anything. Since this will be a common occurrence, and you want code to be easy to read, you should create helper methods to carry out these changes. In this section we will look at some ways you can do this.
 
 Let’s imagine we have a Model for a todo-list. It might look something like this:

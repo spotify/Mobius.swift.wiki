@@ -9,5 +9,5 @@ Effects are commands, in the CQRS definition of the term. Note that Mobius provi
 
 - Effects should be value objects without business logic.
 
-- Prefer using something similar to DataEnum (in Java) or sealed classes (in Kotlin) for Effect definitions.
+- Prefer using enums with associated data for Effect definitions.
 

@@ -132,7 +132,7 @@ final class EffectHandler: Connectable {
 }
 ```
 
-If you're used to [`Observables`](https://github.com/ReactiveX/RxJava/wiki/Observable), this may look backwards. It's because Mobius uses `Consumers` that you push things to rather than Observables that you receive things from.
+If you're used to [`Observables`](http://reactivex.io/documentation/observable.html), this may look backwards. It's because Mobius uses `Consumers` that you push things to rather than Observables that you receive things from.
 
 The effect handler gets connected to the loop by the framework when the loop starts. When connecting, the handler must create a new `Connection` that Mobius uses to send Effect objects to the Effect handler. The Event consumer is used for sending events back to the update function, however it is important that the handler respects the `dispose()` call. This means that when `dispose()` is called, no more events may be sent to the event consumer. Furthermore, any resources associated with the connection should be released when the connection gets disposed.
 
