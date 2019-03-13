@@ -1,7 +1,7 @@
 Let's build a simple "hello world" in Mobius. We'll create a simple counter that counts up or down when we send events to the loop. We need to keep track of the current value of the counter, so we'll be using an `Int` as our model, and define an enum with events for increasing and decreasing the value:
 
 ```swift
-enum MyEvent { 
+enum MyEvent {
     case up
     case down
 }
@@ -61,7 +61,9 @@ Let's say that we want to keep disallowing negative numbers for the counter, but
 First we need to create a type for the effects. We only have one effect right now, but let's use an enum anyway, like we did with the events:
 
 ```swift
-enum MyEffect: Hashable { case reportErrorNegative }
+enum MyEffect: Hashable {
+    case reportErrorNegative
+}
 ```
 
 The update function is the only thing in Mobius that triggers effects, so we need to change the signature so that it can tell us that an effect is supposed to happen. In Mobius, the `Next<M, F>` class (many Mobius types are parameterised by one or more of `M`, `E`, and `F`, for Model, Event and Effect respectively) is used to dispatch effects and apply changes to the model. Let's start by changing the return type of the update function. The `Int` we have used to keep track of the current value of the counter is usually referred to as the model object in Mobius, so we change that name too.
