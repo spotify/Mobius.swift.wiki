@@ -31,16 +31,13 @@ class MyViewController: UIViewController {
 
     private let loopController: MobiusController<MyLoopTypes>
     // ...
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        loopController.connectView(AnyConnectable<MyModel, MyEvent>(self.connectViews))
-        // ...
-    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        loopController.connectView(AnyConnectable<MyModel, MyEvent>(self.connectViews))
         loopController.start()
     }
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         loopController.stop()
