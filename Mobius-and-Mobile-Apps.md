@@ -62,7 +62,10 @@ Now let's implement the one part we’ve left out: `connectViews()`. The argumen
         button.addTarget(self, action: #selector(emitEvent), for: .touchUpInside)
 
         let accept: (MyModel) -> Void = { model in
-            self.myLabel.text = model.getText()
+            // Keep in mind that this closure can be called from a background thread
+            DispatchQueue.main.async {
+                self.myLabel.text = model.getText()
+            }
         }
         let dispose = {
             self.eventConsumer = nil
