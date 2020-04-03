@@ -20,7 +20,7 @@ enum Effect: Equatable {
 ```
 It has three cases, two of which have [associated values](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148). We refer to these associated values as the effect's *parameters*.
 
-**NOTE: Always Make sure your `Effect` enum conforms to `Equatable`.**
+**NOTE: Always make sure your `Effect` enum conforms to `Equatable`.**
 
 To route to each case, you simply write:
 ```swift
@@ -74,6 +74,8 @@ let effectHandler = EffectRouter<Effect, Event>()
     .asConnectable
 
 ```
+
+**REMINDER: Always make sure your `Effect` enum conforms to `Equatable`.**
 
 Let's define the `UserFetcher` (mentioned above):
 
