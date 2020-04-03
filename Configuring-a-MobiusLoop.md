@@ -3,7 +3,7 @@ So far, we’ve started the loop in the following manner:
 ```swift
 let loop: MobiusLoop<MyLoopTypes> =
     Mobius.loop(update: update, effectHandler: effectHandler)
-        .start(from: 2);
+        .start(from: 2)
 ```
 
 This means providing only the mandatory parameters (an Update function and an Effect handler) of a `MobiusLoop`, and using default values for the rest. This section describes what the optional parameters are and how to configure them.
