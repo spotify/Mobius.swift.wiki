@@ -18,7 +18,9 @@ enum Effect: Equatable {
    case c(left: String, right: String)
 }
 ```
-It has three cases, two of which have [associated values](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148). We refer to these associated values as the effect's *payload*.
+It has three cases, two of which have [associated values](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148). We refer to these associated values as the effect's *parameters*.
+
+**NOTE: Always Make sure your `Effect` enum conforms to `Equatable`.**
 
 To route to each case, you simply write:
 ```swift
@@ -27,19 +29,19 @@ let router = EffectRouter<Effect, Event>()
     .routeCase(Effect.b).to { string in ... }
     .routeCase(Effect.c).to { (left, right) in ... }
 ```
-The router will automatically extract the payload of the cases with associated values (`Effect.b` and `Effect.c`). These payloads will be passed along to the effect handlers defined in `.to(...)`. Since there is nothing to unwrap in the case of `Effect.a`, `()` is passed along as the value.
+The router will automatically extract the parameters of the cases with associated values (`Effect.b` and `Effect.c`). These parameters will be passed along to the effect handlers defined in `.to(...)`. Since there is nothing to unwrap in the case of `Effect.a`, `()` (of type `Void`) is passed along as the value.
 
 ### Routing to non-enums
 
 An `enum` is not always the right choice for an effect handler. In these cases, you can use `.routeEffects(equalTo:)` and `.routeEffects(withPayload:)` to do largely the same types of routing. See the Swift docs for these for more information.
 
 ## Handling Effects
-In the previous section, `routeCase(...)` was used to route to each case in the `Effect` `enum`. This section will explain how to implment to `.to` side of things.
+In the previous section, `routeCase(...)` was used to route to each case in the `Effect` `enum`. This section will explain how to implement to `.to` side of things.
 
-Effects can be handled in 4 different ways:
-1. `.to { payload in ... }` - A fire-and-forget style function that takes the payload as its argument.
-2. `.toEvent { payload in ... }` A function which returns an takes the payload as its argument and returns an optional event to send back into the loop.
-3. `.to(EffectHandler)` This should be used for effects which require asynchronous behavior or produce more than one event, and which have a clear definition of when an effect has been handled. For example, an effect handler which performs a network request and dispatches an event back into the loop once it is finished or if it fails. These effects handlers can be created anonymously using the `.to { effect, callback in ... }` closure syntax.
+Effects can be handled in 4 different ways. These are ranked in order of increasing complexity - you should always use the least complicated option that still fulfils your needs:
+1. `.to { parameters in ... }` - A fire-and-forget style function that takes the effect parameters as its argument.
+2. `.toEvent { parameters in ... }` A function which takes the effect parameters as its argument and returns an optional event to send back into the loop.
+3. `.to(EffectHandler)` This should be used for effects which require asynchronous behavior or produce more than one event, and which have a clear definition of when an effect has been handled. For example, an effect handler which performs a network request and dispatches an event back into the loop once it is finished or if it fails. These effects handlers can be inlined using the `.to { effect, callback in ... }` closure syntax.
 4. `.to(Connectable)` This should be used for effect handlers which do not have a clear definition of when a given effect has been handled. For example, an effect handler which will continue to produce events indefinitely once it has been started.
 
 ### Example
