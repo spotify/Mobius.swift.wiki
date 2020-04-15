@@ -112,29 +112,23 @@ enum MyEvent {
     // ...
 }
 
-enum MyEffect:Hashable {
+enum MyEffect {
     // ...
-    case showErrorToast(message:String)
+    case showErrorToast(message: String)
     // ...
 }
 
 struct MyModel { 
     // ...
-    let connected: Bool
+    var online: Bool
     // ...
-}
-
-enum MyLoopTypes: LoopTypes {
-    typealias Model = MyModel
-    typealias Event = MyEvent
-    typealias Effect = MyEffect
 }
 ```
 
 3. Write tests for the scenario
 ```swift
-UpdateSpec<MyLoopTypes>(update)
-    .given(MyModel(connected: false))
+UpdateSpec(update)
+    .given(MyModel(online: false))
     .when(.loginButtonClicked)
     .then(assertThatNext(hasEffects([.showErrorToast(message: "must be online to log in")])))
 ```
@@ -143,7 +137,8 @@ UpdateSpec<MyLoopTypes>(update)
 
 ```swift
 // ...
-if (event == .loginButtonClicked && !model.connected){
+case .loginButtonClicked:
+if !model.online {
     return .dispatchEffects([.showErrorToast(message:"must be online to log in")])
 }
 // ...
@@ -158,7 +153,7 @@ This step is really about solidifying what you’ve captured in the first step. 
 Now that you’ve defined your Events, Effects, Model and Update, you can use this information to derive tasks that describe what work needs to be done for your project. You’ll notice that most of the things that you need to build will produce one or more of the Events that you’ve defined. We recommend that you cross-check your list of events and determine what components you need to build to produce these events. The idea is to define tasks for building the blocks that interact with your Update function. 
 
 ### Event sources
-Start with your EventSources which provide your external events. In our example, we had only one event that is categorized as external: InternetStateChanged. So we know that we’ll have to add a task for building that EventSource.
+Start with your EventSources which provide your external events. In our example, we had only one event that is categorized as external: `.internetStateChanged`. So we know that we’ll have to add a task for building that EventSource.
 
 ### Effects and their feedback events
 Once you’ve created tasks for the external event sources, move on to Effects. We’ve found that it is best to create an effect handler per effect. Create a task for each of your effects and associate their feedback events with that task.
