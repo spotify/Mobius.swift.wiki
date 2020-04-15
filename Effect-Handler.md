@@ -33,7 +33,7 @@ The router will automatically extract the parameters of the cases with associate
 
 ### Routing to non-enums
 
-An `enum` is not always the right choice for an effect handler. In these cases, you can use `.routeEffects(equalTo:)` and `.routeEffects(withPayload:)` to do largely the same types of routing. See the Swift docs for these for more information.
+An `enum` is not always the right choice for an effect handler. In these cases, you can use `.routeEffects(equalTo:)` and `.routeEffects(withParameters:)` to do largely the same types of routing. See the Swift docs for these for more information.
 
 ## Handling Effects
 In the previous section, `routeCase(...)` was used to route to each case in the `Effect` `enum`. This section will explain how to implement to `.to` side of things.
