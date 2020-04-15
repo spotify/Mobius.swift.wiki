@@ -2,10 +2,10 @@ While developing the Mobius framework, we often found ourselves using real probl
 
 A couple of teams started using this process as a tool to explore requirements early on in the project and use the findings to plan what to do, and their efforts have been successful. We call this process the Mobius workflow, and it’s the recommended approach when planning and designing Mobius loops. Furthermore, it is recommended to take this approach as a team and involve everyone with different backgrounds. 
 
-Through this collaboration on requirements discovery and planning, everyone on team ends up with a shared understanding and clarity on what the desired outcome is and since the output is directly translatable into a Mobius implementation, no details are lost in translation. Moreover, collaborative modeling enables the team to uncover edge-cases and specify how those should be dealt with.
+Through this collaboration on requirements discovery and planning, everyone on the team ends up with a shared understanding and clarity on what the desired outcome is and since the output is directly translatable into a Mobius implementation, no details are lost in translation. Moreover, collaborative modeling enables the team to uncover edge-cases and specify how those should be dealt with.
 
 ## Step 1: Model it (a.k.a MoFlow)
-When defining your Mobius Update function, start by determining what it'll describe. Consider Init/Update functions as a behavior specification for your program. In order to articulate this behavior, you need to:
+When defining your Mobius Update function, start by determining what it’ll describe. Consider Init/Update functions as a behavior specification for your program. In order to articulate this behavior, you need to:
 1. Establish a lexicon that can be used to describe your behavior accurately
 1. Create the model that describes your program’s state
 
@@ -21,236 +21,75 @@ These event categories can be used as a guide for establishing the necessary con
 ### Define external events
 Start by identifying external events that provide you with necessary information about the environment your program is running in. For example, it must have internet connectivity to be able to load data from backend. Therefore, you can start by adding an event that notifies your update function of internet connectivity changes.
 
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center"><b><i>.internetStateChanged</i></b></td>
-            <td rowspan=4></td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+**.internetStateChanged**  |                |
 
 ### Capture user interactions
 Next you should define user interaction events. Think button taps, navigation, and user input. Take a close look at the designs you have and add an event for every interaction that a user can have with your app. For example, in our login loop a user can input their email and password, they can also tap the Login button and they can choose to navigate to the restore password screen.
 
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center">.internetStateChanged</td>
-            <td rowspan=5></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.emailInputChanged</i></b></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.passwordInputChanged</i></b></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.loginButtonClicked</i></b></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.forgotPasswordClicked</i></b></td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+.internetStateChanged      |                |
+**.emailInputChanged**     |                |
+**.passwordInputChanged**  |                |
+**.loginButtonClicked**    |                |
+**.forgotPasswordClicked** |                |
 
 
 ### Define effects 
 At this point, you’ll start to see some effects that you would like to have as a result of the user interacting with your program. Add these effects to the effects column. In the login example, whenever the user clicks on the login button, the program is supposed to attempt logging in. Whenever the user clicks on the forgot password button, a restore password screen is supposed to appear.
 
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center">.internetStateChanged</td>
-            <td rowspan=5></td>
-            <td align="center"><b><i>.attemptLogin</i></b></td>
-        </tr>
-        <tr>
-            <td align="center">.emailInputChanged</td>
-            <td align="center"><b><i>.showRestorePasswordScreen</i></b></td>
-        </tr>
-        <tr>
-            <td align="center">.passwordInputChanged</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center">.loginButtonClicked</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td align="center">.forgotPasswordClicked</td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+.internetStateChanged      |                | **.attemptLogin**
+.emailInputChanged         |                | **.showRestorePasswordScreen**
+.passwordInputChanged      |                |
+.loginButtonClicked        |                |
+.forgotPasswordClicked     |                |
 
 ### Define your model
-By this point, you have defined a set of events and effects. However, in most cases, events cannot directly result in effects and that is why your Update function takes two arguments; the current model and the event. Your model should represent the state of your feature. It should contain all the information necessary to help you make decisions about whether to dispatch effects and what the next state of your system should be. 
+By this point, you have defined a set of events and effects. However, in most cases, events cannot directly result in effects and that is why your Update function takes two arguments, the current model and the event. Your model should represent the state of your feature. It should contain all the information necessary to help you make decisions about whether to dispatch effects and what the next state of your system should be. 
 
 In our example, we see that in order to log in:
 * It is necessary to be online.
 * It is necessary to have an email and a password. 
 * It is necessary to keep track of whether there’s a login attempt in progress to avoid unnecessary further attempts until the current attempt has completed. Furthermore, this piece of information can be used to inform the user about the login attempt in progress. 
-* Finally, it is desirable that the login button is only enabled when there is a valid email and password, so we need to keep track of that in our model as well
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center">.internetStateChanged</td>
-            <td rowspan=5 align="center" valign="top"><b><i>online?
-                        <br>email
-                        <br>password
-                        <br>loggingIn?
-                        <br>canLogin?</i></b>
-                        </td>
-            <td align="center">.attemptLogin</td>
-        </tr>
-        <tr>
-            <td align="center">.emailInputChanged</td>
-            <td align="center">.showRestorePasswordScreen</td>
-        </tr>
-        <tr>
-            <td align="center">PasswordInputChanged</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.loginButtonClicked</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.lorgotPasswordClicked</td>
-            <td align="center"></td>
-        </tr>
-    </tbody>
-</table>
+* Finally, it is desirable that the login button is only enabled when there is a valid email and password, so we need to keep track of that in our model as well.
+
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+.internetStateChanged      | **online?**    | .attemptLogin
+.emailInputChanged         | **email**      | .showRestorePasswordScreen
+.passwordInputChanged      | **password**   |
+.loginButtonClicked        | **loggingIn?** |
+.forgotPasswordClicked     | **canLogIn?**  |
 
 ### Define effects feedback events
-Once you have the model structure that will allow you to make decisions about dispatching effects in place, you can move on to defining the third kind of events: effect feedback (note that not all effects must necessarily generate feedback events). In our example, we see that of the two effects we have defined, only the `.attemptLogin` effect could generate feedback events: `.loginSuccessful` and `.loginFailed`. 
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center">.internetStateChanged</td>
-            <td rowspan=7 align="center" valign="top">online?
-                        <br>email
-                        <br>password
-                        <br>loggingIn?
-                        <br>canLogin?
-                        </td>
-            <td align="center">.attemptLogin</td>
-        </tr>
-        <tr>
-            <td align="center">.emailInputChanged</td>
-            <td align="center">.showRestorePasswordScreen</td>
-        </tr>
-        <tr>
-            <td align="center">.passwordInputChanged</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.loginButtonClicked</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.forgotPasswordClicked</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.loginSuccessful</i></b></td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center"><b><i>.loginFailed</i></b></td>
-            <td align="center"></td>
-        </tr>
-    </tbody>
-</table>
+Once you have the model structure that will allow you to make decisions about dispatching effects in place, you can move on to defining the third kind of events: effect feedback (note that not all effects must necessarily generate feedback events). In our example, we see that of the two effects we have defined, only the `.attemptLogin` effect could generate feedback events: `.loginSuccessful` and `.loginFailed`.
+
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+.internetStateChanged      | online?        | .attemptLogin
+.emailInputChanged         | email          | .showRestorePasswordScreen
+.passwordInputChanged      | password       |
+.loginButtonClicked        | loggingIn?     |
+.forgotPasswordClicked     | canLogIn?      |
+**.loginSuccessful**       |                |
+**.loginFailed**           |                |
+
 
 Each time you add events, you should go back to the Effect definition step until you’ve defined all events and effects for your domain and expanded your model to contain the required information for processing all events and dispatching all effects. In our example, we see that we can add a couple of more effects to respond to the `.loginSuccessful` and `.loginFailed` events.
-<table>
-    <thead>
-        <tr>
-            <th align="center">Events</th>
-            <th align="center">Model</th>
-            <th align="center">Effects</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td align="center">.internetStateChanged</td>
-            <td rowspan=7 align="center" valign="top">online?
-                        <br>email
-                        <br>password
-                        <br>loggingIn?
-                        <br>canLogin?
-                        </td>
-            <td align="center">.attemptLogin</td>
-        </tr>
-        <tr>
-            <td align="center">.emailInputChanged</td>
-            <td align="center">.showRestorePasswordScreen</td>
-        </tr>
-        <tr>
-            <td align="center">.passwordInputChanged</td>
-            <td align="center"><b><i>.navigateToHome</i></b></td>
-        </tr>
-        <tr>
-            <td align="center">.loginButtonClicked</td>
-            <td align="center"><b><i>.showErrorToast</i></b></td>
-        </tr>
-        <tr>
-            <td align="center">.forgotPasswordClicked</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.loginSuccessful</td>
-            <td align="center"></td>
-        </tr>
-        <tr>
-            <td align="center">.loginFailed</td>
-            <td align="center"></td>
-        </tr>
-    </tbody>
-</table>
+
+Events                     | Model          | Effects
+-------------------------- | -------------- | -------
+.internetStateChanged      | online?        | .attemptLogin
+.emailInputChanged         | email          | .showRestorePasswordScreen
+.passwordInputChanged      | password       | **.navigateToHome**
+.loginButtonClicked        | loggingIn?     | **.showErrorToast**
+.forgotPasswordClicked     | canLogIn?      |
+.loginSuccessful           |                |
+.loginFailed               |                |
 
 ## Step 2: Describe it
 Now that you have established all the necessary details that are required to write your behavior specification, you can start building your Update function. 
