@@ -13,7 +13,6 @@ This documentation currently applies to the Mobius.swift 0.2.0 release. The mast
 
 **Getting Started**
 1. [Creating a loop](Creating-a-loop)
-1. [Mobius and Mobile Apps](Mobius-and-Mobile-Apps)
 1. [Configuring a MobiusLoop](Configuring-a-MobiusLoop)
 
 **Reference Guide**
