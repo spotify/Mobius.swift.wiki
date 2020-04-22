@@ -125,7 +125,7 @@ For example, to handle an effect on the main queue, you can write:
 ```swift
 EffectRouter<Effect, Event>()
     .routeCase(.myUIEffect)
-    .on(.main)
+    .on(queue: .main)
     .to {
         // Call some code that needs to run on the main thread
     }
