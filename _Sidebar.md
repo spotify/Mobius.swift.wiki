@@ -14,6 +14,7 @@ This documentation currently applies to the Mobius.swift 0.2.0 release. The mast
 **Getting Started**
 1. [Creating a loop](Creating-a-loop)
 1. [Configuring a MobiusLoop](Configuring-a-MobiusLoop)
+1. [Using MobiusController](Using-MobiusController)
 
 **Reference Guide**
 - [Mobius Loop](Mobius-Loop)
