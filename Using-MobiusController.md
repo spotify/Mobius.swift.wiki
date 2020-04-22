@@ -25,6 +25,17 @@ With raw loops, the model can be observed through simple functions registered wi
 
 In order to handle the start-stop behaviour of `MobiusController`, a more complex solution is used, the _view connectable_. A view [connectable](https://github.com/spotify/Mobius.swift/blob/master/MobiusCore/Source/Connectable.swift) implements a `connect` function, which takes an event consumer function and returns a [connection](https://github.com/spotify/Mobius.swift/blob/master/MobiusCore/Source/Connection.swift). The connection’s `acceptClosure` will be called with every new model, and its `disposeClosure` will be called when the loop is stopped.
 
+The view connectable can only be set (or removed) when the controller is stopped.
+
+```swift
+let controller = Mobius.loop(update: myUpdate, effectHandler: myEffectHandler)
+    .makeController(from: model, initiate: myInitiate)
+
+controller.connectView(myViewConnectable)
+
+controller.start()
+```
+
 ### When not to use `MobiusController`
 We recommend defaulting to `MobiusController` rather than raw loops. However, raw loops have one potential advantage: they operate synchronously. Calling `dispatchEvent` on a raw loop will immediately:
 * Call `update` to handle the provided event
