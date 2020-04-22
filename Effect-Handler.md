@@ -119,7 +119,7 @@ let effectHandler = EffectRouter<Effect, Event>()
 
 ```
 
-### Handling an Effect on a specific `DispatchQueue`
+## Handling an Effect on a specific `DispatchQueue`
 You can specify a `DispatchQueue` to run an effect on by using `.routeCase(...).on(DispatchQueue:)`.
 For example, to handle an effect on the main queue, you can write:
 ```swift
@@ -133,12 +133,12 @@ EffectRouter<Effect, Event>()
 
 Note: sending events back to the loop is not thread-safe unless your loop is running in a `MobiusController`! See: [Using MobiusController](https://github.com/spotify/Mobius.swift/wiki/Using-MobiusController).
 
-### Understanding `EffectCallback`
+## Understanding `EffectCallback`
 The `EffectHandler` protocol defines a `handle` function which takes an `EffectCallback<Event>` as its second parameter. This callback is what you use to communicate with the loop. It supports two types of operations, `send`ing and `end`ing. These can be called from any thread. Once any variant of `end` has been called on the `callback`, all operations (from any thread) on it will be no-ops. `Send`ing after `end`ing could be viewed as a programmer error, but we've decided not to crash in this case since this would require considerably more locking to be done on the consumer side of the API.
 
 Tip: `EffectCallback`'s `end(with: )` function lets you `send` a number of effects and `end` in sequence.
 
-### Routing to `Connectable`s
+## Routing to `Connectable`s
 
 The 4th type of routing target, `.to(Connectable)` has not yet been described. `Connectable` was previously the main way of implementing asynchronous effect handlers in Mobius. Now, `EffectHandler` is almost always preferable.
 
