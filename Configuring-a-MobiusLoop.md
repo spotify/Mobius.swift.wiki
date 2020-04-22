@@ -18,7 +18,7 @@ Here’s what you can configure in `Mobius.Builder` – details of each item are
 ```swift
 let loop = Mobius.loop(update: update, effectHandler: effectHandler)
     .withEventSource(eventSource)
-    .withLogger(SimpleLogger<MyLoopTypes>(tag: "...")) // SimpleLogger can be found in MobiusExtras
+    .withLogger(SimpleLogger(tag: "my loop")) // SimpleLogger can be found in MobiusExtras
     .withEventConsumerTransformer { $0 }
     .start(from: model)
 ```
