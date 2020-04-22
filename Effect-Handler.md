@@ -131,7 +131,7 @@ EffectRouter<Effect, Event>()
     }
 ```
 
-You can safely post events back to the loop from effect handlers which use this feature, even if your loop is not wrapped in a `MobiusController`.
+Note: sending events back to the loop will is not thread-safe if your loop is not running in a `MobiusController`!
 
 ### Understanding `EffectCallback`
 The `EffectHandler` protocol defines a `handle` function which takes an `EffectCallback<Event>` as its second parameter. This callback is what you use to communicate with the loop. It supports two types of operations, `send`ing and `end`ing. These can be called from any thread. Once any variant of `end` has been called on the `callback`, all operations (from any thread) on it will be no-ops. `Send`ing after `end`ing could be viewed as a programmer error, but we've decided not to crash in this case since this would require considerably more locking to be done on the consumer side of the API.
