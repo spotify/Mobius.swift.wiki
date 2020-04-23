@@ -7,14 +7,14 @@ A Mobius loop is what ties everything together in the Mobius framework. It is re
 The normal way to create a loop is by calling `Mobius.loop(...)` and then starting it from the initial state of the `Model`:
 
 ```swift
-loop = Mobius.loop(update: update, effectHandler: EffectHandler())
-    .start(from: Model.createDefault())
+loop = Mobius.loop(update: update, effectHandler: effectHandler)
+    .start(from: Model.default)
 ```
 
 You can add an observer if you want to know when the Model changes but the loop will start even if you don't add any:
 
 ```swift
-let disposable: Disposable = loop.addObserver(onModelChanged)
+let disposable = loop.addObserver(onModelChanged)
 ```
 
 The returned `Disposable` can be used to stop observing the loop but normally you can just use `loop.dispose()` to shut down the loop and remove all observers at once.
