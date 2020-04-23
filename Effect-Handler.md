@@ -120,7 +120,7 @@ let effectHandler = EffectRouter<Effect, Event>()
 ```
 
 ## Handling an Effect on a specific `DispatchQueue`
-You can specify a `DispatchQueue` to run an effect on by using `.routeCase(...).on(DispatchQueue:)`.
+You can specify a `DispatchQueue` to run an effect on by using `.routeCase(...).on(queue:)`.
 For example, to handle an effect on the main queue, you can write:
 ```swift
 EffectRouter<Effect, Event>()
