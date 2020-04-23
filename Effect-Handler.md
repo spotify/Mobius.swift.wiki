@@ -39,7 +39,7 @@ An `enum` is not always the right choice for an effect handler. In these cases, 
 In the previous section, `routeCase(...)` was used to route to each case in the `Effect` `enum`. This section will explain how to implement to `.to` side of things.
 
 Effects can be handled in 4 different ways. These are ranked in order of increasing complexity - you should always use the least complicated option that still fulfils your needs:
-1. `.to { parameters in ... }` - A fire-and-forget style function that takes the effect parameters as its argument.
+1. `.to { parameters in ... }` - A fire-and-forget style function that takes the effect parameters as its argument. These functions cannot send events back to the loop.
 2. `.toEvent { parameters in ... }` A function which takes the effect parameters as its argument and returns an optional event to send back into the loop.
 3. `.to(EffectHandler)` This should be used for effects which require asynchronous behavior or produce more than one event, and which have a clear definition of when an effect has been handled. For example, an effect handler which performs a network request and dispatches an event back into the loop once it is finished or if it fails. These effects handlers can be inlined using the `.to { effect, callback in ... }` closure syntax.
 4. `.to(Connectable)` This should be used for effect handlers which do not have a clear definition of when a given effect has been handled. For example, an effect handler which will continue to produce events indefinitely once it has been started.
@@ -108,7 +108,7 @@ let effectHandler = EffectRouter<Effect, Event>()
            return Event.playbackStopped
         }
     .routeCase(Effect.fetchUsersWithIDs)
-        .to { userIDs, response in
+        .to { userIDs, callback in
             let request = dataSource
                 .downloadUsers(ids: userIDs)
                 .then { users in callback.end(with: .usersFetched(users)) }
@@ -118,6 +118,17 @@ let effectHandler = EffectRouter<Effect, Event>()
     .asConnectable
 
 ```
+
+### `EffectRouter` Warning
+
+The `EffectRouter` requires exactly one route to be registered for each effect it receives. Handling an effect in more than one route, or in no routes, **will** result in a runtime error.
+
+# Best Practices
+
+## Understanding `EffectCallback`
+The `EffectHandler` protocol defines a `handle` function which takes an `EffectCallback<Event>` as its second parameter. This callback is what you use to communicate with the loop. It supports two types of operations, `send`ing and `end`ing. These can be called from any thread. Once any variant of `end` has been called on the `callback`, all operations (from any thread) on it will be no-ops. `Send`ing after `end`ing could be viewed as a programmer error, but we've decided not to crash in this case since this would require considerably more locking to be done on the consumer side of the API.
+
+Tip: `EffectCallback`'s `end(with:)` function lets you `send` a number of effects and `end` in sequence.
 
 ## Handling an Effect on a specific `DispatchQueue`
 You can specify a `DispatchQueue` to run an effect on by using `.routeCase(...).on(queue:)`.
@@ -133,28 +144,10 @@ EffectRouter<Effect, Event>()
 
 Note: sending events back to the loop is not thread-safe unless your loop is running in a `MobiusController`! See: [Using MobiusController](https://github.com/spotify/Mobius.swift/wiki/Using-MobiusController).
 
-## Understanding `EffectCallback`
-The `EffectHandler` protocol defines a `handle` function which takes an `EffectCallback<Event>` as its second parameter. This callback is what you use to communicate with the loop. It supports two types of operations, `send`ing and `end`ing. These can be called from any thread. Once any variant of `end` has been called on the `callback`, all operations (from any thread) on it will be no-ops. `Send`ing after `end`ing could be viewed as a programmer error, but we've decided not to crash in this case since this would require considerably more locking to be done on the consumer side of the API.
+## Grouping Effects
 
-Tip: `EffectCallback`'s `end(with: )` function lets you `send` a number of effects and `end` in sequence.
+It's often useful to group similar effects by nesting `enums`.
 
-## Routing to `Connectable`s
-
-The 4th type of routing target, `.to(Connectable)` has not yet been described. `Connectable` was previously the main way of implementing asynchronous effect handlers in Mobius. Now, `EffectHandler` is almost always preferable.
-
-There is still a small number of cases where `Connectable`s are the right choice: effect handlers that do not have a clear relationship between their effects and events. If you cannot determine a reasonable time to call `callback.end()`, you are probably in such a case.
-
-## `EffectRouter` Warning
-
-The `EffectRouter` requires exactly one route to be registered for each effect it receives. Handling an effect in more than one route, or in no routes, **will** result in a runtime error.
-
-## Effect Handler Philosophy
-
-Like most things in programming, the best effect handlers are small and have a single focus. They should be simple to understand and reason about. One rule of thumb is to create roughly one effect handler per Effect in your loop. Keep in mind though that this is not strictly necessary, or even necessarily always a good idea. Take the time to [MoFlow](https://github.com/spotify/mobius.swift/wiki/The-Mobius-Workflow#step-1-model-it-aka-moflow) out your effects and determine the level of granularity which makes sense in your context.
-
-## Tips and Tricks
-
-Group similar effects by nesting your `enums`.
 Instead of:
 ```swift
 enum Effect {
@@ -178,13 +171,23 @@ enum Playback {
     case resume
 }
 enum NavigationTarget {
-    case ArtistPage
-    case HomePage
-    case SearchPage
+    case artist
+    case home
+    case search
 }
 ```
 
 Doing this helps you decompose your domain. This way you can create two effect handlers - one for playback and one for navigation. These handlers can exhaustively `switch` over their respective cases.
+
+## Routing to `Connectable`s
+
+The 4th type of routing target, `.to(Connectable)` has not yet been described. `Connectable` was previously the main way of implementing asynchronous effect handlers in Mobius. Now, `EffectHandler` is almost always preferable.
+
+There is still a small number of cases where `Connectable`s are the right choice: effect handlers that do not have a clear relationship between their effects and events. If you cannot determine a reasonable time to call `callback.end()`, you are probably in such a case.
+
+## Effect Handler Philosophy
+
+Like most things in programming, the best effect handlers are small and have a single focus. They should be simple to understand and reason about. One rule of thumb is to create roughly one effect handler per Effect in your loop. Keep in mind though that this is not strictly necessary, or even necessarily always a good idea. Take the time to [MoFlow](https://github.com/spotify/mobius.swift/wiki/The-Mobius-Workflow#step-1-model-it-aka-moflow) out your effects and determine the level of granularity which makes sense in your context.
 
 ## Testing Effect Handlers
 
