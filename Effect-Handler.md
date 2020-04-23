@@ -185,6 +185,8 @@ The 4th type of routing target, `.to(Connectable)` has not yet been described. `
 
 There is still a small number of cases where `Connectable`s are the right choice: effect handlers that do not have a clear relationship between their effects and events. If you cannot determine a reasonable time to call `callback.end()`, you are probably in such a case.
 
+Implementing a `Connectable` can be done by conforming to the `Connectable` protocol, or inheriting from `ConnectableClass` in `MobiusExtras`.
+
 ## Effect Handler Philosophy
 
 Like most things in programming, the best effect handlers are small and have a single focus. They should be simple to understand and reason about. One rule of thumb is to create roughly one effect handler per Effect in your loop. Keep in mind though that this is not strictly necessary, or even necessarily always a good idea. Take the time to [MoFlow](https://github.com/spotify/mobius.swift/wiki/The-Mobius-Workflow#step-1-model-it-aka-moflow) out your effects and determine the level of granularity which makes sense in your context.
