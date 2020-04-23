@@ -89,7 +89,7 @@ struct UserFetcher: EffectHandler {
     ) -> Disposable {
         let request = dataSource
             .downloadUsers(ids: userIDs)
-            .then { users in response.end(with: .usersFetched(users)) }
+            .then { users in callback.end(with: .usersFetched(users)) }
 
         return AnonymousDisposable { request.cancel() }
     }
@@ -111,7 +111,7 @@ let effectHandler = EffectRouter<Effect, Event>()
         .to { userIDs, response in
             let request = dataSource
                 .downloadUsers(ids: userIDs)
-                .then { users in response.end(with: .usersFetched(users)) }
+                .then { users in callback.end(with: .usersFetched(users)) }
 
             return AnonymousDisposable { request.cancel() }
         }
