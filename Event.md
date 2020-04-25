@@ -1,4 +1,4 @@
-Events are [immutable](Immutability) data objects that represent that something has happened. Events are what drive a [Mobius loop](Mobius-Loop) forward, and it is only when an Event is received that business logic is executed and state is evolved.
+Events are [values](Value-Semantics) that represent that something has happened. Events are what drive a [Mobius loop](Mobius-Loop) forward, and it is only when an Event is received that business logic is executed and state is evolved.
 
 The purpose of Events is to allow the [Update](Update) function to know about when things happen and allow it to make decisions. This means that sending an Event is the only way to get new data into the Update function, and the only way to cause the [Model](Model) to change. In other words, all data you want to put into the Model when the loop is running has to be sent to Mobius using an Event, or be derived from data received in Events.
 
