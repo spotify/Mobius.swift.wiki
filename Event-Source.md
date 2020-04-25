@@ -13,6 +13,7 @@ Structurally an Event Source is very similar to an [Effect Handler](Effect-Handl
 You can configure it by setting an `EventSource` on a `Mobius.Builder`:
 
 ```swift
-let loopBuilder: Mobius.Builder<MyLoopTypes> = Mobius.loop(update: update, effectHandler: EffectHandler())
+let loop = Mobius.loop(update: update, effectHandler: EffectHandler())
     .withEventSource(myEventSource)
+    .start(from: .empty)
 ```
