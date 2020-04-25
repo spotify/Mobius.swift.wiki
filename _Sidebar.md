@@ -23,7 +23,7 @@ This documentation is currently being updated for the Mobius.swift 0.3.0 release
 - [Effect](Effect)
 - [Update](Update)
 - [Effect Handler](Effect-Handler)
-- [Initiator](Initiator)
+- [Initiate](Initiate)
 - [Event Source](Event-Source)
 
 **Patterns**
