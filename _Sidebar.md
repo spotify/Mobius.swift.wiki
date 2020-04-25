@@ -22,8 +22,8 @@ This documentation is currently being updated for the Mobius.swift 0.3.0 release
 - [Event](Event)
 - [Effect](Effect)
 - [Update](Update)
-- [Effect Handler](Effect-Handler)
 - [Initiate](Initiate)
+- [Effect Handler](Effect-Handler)
 - [Event Source](Event-Source)
 
 **Patterns**
