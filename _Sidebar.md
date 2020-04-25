@@ -27,7 +27,7 @@ This documentation is currently being updated for the Mobius.swift 0.3.0 release
 - [Event Source](Event-Source)
 
 **Patterns**
-- [Immutability](Immutability)
+- [Value Semantics](Value-Semantics)
 - [Pure vs Impure Functions](Pure-vs-Impure-Functions)
 - [Models](Defining-Models)
 - [Events and Effects](Defining-Events-and-Effects)
