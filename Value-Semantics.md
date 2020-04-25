@@ -36,3 +36,5 @@ func update(model: MyModel, event: MyEvent) -> Next<MyModel, MyEffect> {
     }
 }
 ```
+
+While Events and Effects can be mutable, as long as they have value semantics, we have never seen a case where this is useful (except in Mobius’s own unit tests, where we mostly use `Int`s and `String`s, which are mutable structs). In real-world loops, Events and Effects are usually enums.
