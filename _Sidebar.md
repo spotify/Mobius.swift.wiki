@@ -1,9 +1,3 @@
-⚠️**Outdated information**
-
-This documentation is currently being updated for the Mobius.swift 0.3.0 release. Some parts are out of date.
-
----
-
 ### Mobius
 
 1. [Concepts](Concepts)
