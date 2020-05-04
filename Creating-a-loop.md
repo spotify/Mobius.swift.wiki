@@ -58,7 +58,7 @@ loop.dispose()
 ```
 
 ## Adding Effects
-One of Mobius’s strengths is its declarative style of describing side-effects, however in our first example we had a simplified update function that didn’t use any effects. Let’s expand it to show how you dispatch and handle an effect.
+One of Mobius’s strengths is its declarative style of describing side-effects. However, in our first example we had a simplified update function that didn’t use any effects. Let’s expand it to show how you dispatch and handle an effect.
 
 Let’s say that we want to keep disallowing negative numbers for the counter, but now if someone tries to decrease the number to less than zero, the counter is supposed to print an error message as a side-effect.
 
