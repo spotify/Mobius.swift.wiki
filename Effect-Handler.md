@@ -74,8 +74,9 @@ let effectHandler = EffectRouter<MyEffect, MyEvent>()
     .asConnectable
 
 ```
+**Note: If an effect has an associated value, you must add the `MyEffect.` prefix in `.routeCase`. Otherwise you will get misleading compiler errors. It is good practice to always include the prefix for this reason.**
 
-*Note:* The `closeApplication` and `stopApplication` cases will only work if `MyEffect` conforms to `Equatable`.
+**Note: The `closeApplication` and `stopApplication` cases will only work if `MyEffect` conforms to `Equatable`.**
 
 Let’s define the `UserFetcher` (mentioned above):
 
