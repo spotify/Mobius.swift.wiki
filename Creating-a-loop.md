@@ -161,7 +161,7 @@ func update(model: Int, event: MyEvent) -> Next<Int, MyEffect> {
     case .down:
         return model > 0
             ? .next(model - 1)
-            : .dispatch([.reportErrorNegative])
+            : .dispatchEffects([.reportErrorNegative])
     }
 }
 ```
