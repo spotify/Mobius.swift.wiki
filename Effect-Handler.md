@@ -20,8 +20,6 @@ enum MyEffect: Equatable {
 ```
 It has three cases, two of which have [associated values](https://docs.swift.org/swift-book/LanguageGuide/Enumerations.html#ID148). We refer to these associated values as the effect’s *parameters*.
 
-**Note:** EffectRouter works best if your Effect enum conforms to `Equatable`.
-
 To route to each case, you simply write:
 ```swift
 let router = EffectRouter<MyEffect, MyEvent>()
@@ -29,6 +27,10 @@ let router = EffectRouter<MyEffect, MyEvent>()
     .routeCase(Effect.b).to { string in ... }
     .routeCase(Effect.c).to { (left, right) in ... }
 ```
+**Note:** If an effect has an associated value, you must add the `Effect.` prefix in `.routeCase`. Otherwise you will get misleading compiler errors. It is good practice to always include the prefix for this reason.
+
+**Note:** EffectRouter works best if your Effect enum conforms to `Equatable`.
+
 The router will automatically extract the parameters of the cases with associated values (`Effect.b` and `Effect.c`). These parameters will be passed along to the effect handlers defined in `.to(...)`. Since there is nothing to unwrap in the case of `Effect.a`, `()` (of type `Void`) is passed along as the value.
 
 ### Routing of non-enums
@@ -74,9 +76,7 @@ let effectHandler = EffectRouter<MyEffect, MyEvent>()
     .asConnectable
 
 ```
-**Note: If an effect has an associated value, you must add the `MyEffect.` prefix in `.routeCase`. Otherwise you will get misleading compiler errors. It is good practice to always include the prefix for this reason.**
-
-**Note: The `closeApplication` and `stopApplication` cases will only work if `MyEffect` conforms to `Equatable`.**
+**Note:** The `closeApplication` and `stopApplication` cases will only work if `MyEffect` conforms to `Equatable`.
 
 Let’s define the `UserFetcher` (mentioned above):
 
