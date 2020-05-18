@@ -65,9 +65,9 @@ You frequently need to start things when initialising or resuming a Mobius loop.
 
 That is, given a Model, it returns a Model and a set of Effects to run.
 
-Initiate is useful when starting a loop from scratch, and when resuming a paused loop. The Model that Init gets invoked with is normally either a “starting” Model, or a “saved” Model that has been restored. Init may return the Model unchanged, or change it, and it may also return Effects that kick off things that allow the loop to make progress. 
+Initiate is useful when starting a loop from scratch, and when resuming a paused loop. The Model that Init gets invoked with is normally either a “starting” Model, or a “saved” Model that has been restored. Initiate may return the Model unchanged, or change it, and it may also return Effects that kick off things that allow the loop to make progress. 
 
-An example: if a loop is paused in an Error state because loading data from the backend has failed and then resumed, the Init method can return a Loading state and an Effect that retries the backend request.
+An example: if a loop is paused in an Error state because loading data from the backend has failed and then resumed, the Initiate function can return a Loading state and an Effect that retries the backend request.
 
 ## Effect Handler
 Once the Update function has dispatched an Effect, something needs to execute it. That is the job of Effect Handlers. An Effect Handler consumes Effects and (usually) produces Events.
