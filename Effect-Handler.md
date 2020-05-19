@@ -76,6 +76,7 @@ let effectHandler = EffectRouter<MyEffect, MyEvent>()
     .asConnectable
 
 ```
+
 **Note:** The `closeApplication` and `stopApplication` cases will only work if `MyEffect` conforms to `Equatable`.
 
 Let’s define the `UserFetcher` (mentioned above):
@@ -180,7 +181,7 @@ enum NavigationTarget {
 }
 ```
 
-Doing this helps you decompose your domain. This way you can create two effect handlers, one for playback and one for navigation. These handlers can exhaustively `switch` over their respective cases.
+Doing this helps you decompose your domain. This way you can create two effect handlers – one for playback and one for navigation. These handlers can exhaustively `switch` over their respective cases.
 
 ## Routing to `Connectable`s
 

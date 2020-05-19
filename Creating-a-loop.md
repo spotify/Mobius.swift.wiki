@@ -40,7 +40,7 @@ loop.addObserver { counter in print(counter) }
 
 Observers always receive the most recent state when they are added, so this line of code causes the current value of the counter to be printed: “2”.
 
-Now we are ready to send events! Let’s put in a bunch of UPs and DOWNs and see what happens:
+Now we are ready to send events! Let’s put in a bunch of `.up`s and `.down`s and see what happens:
 
 ```swift
 loop.dispatchEvent(.down)    // prints "1"
@@ -132,7 +132,7 @@ let loop: Mobius.loop(update: update, effectHandler: effectHandler)
 loop.addObserver { counter in print(counter) }
 ```
 
-Like last time it sets up the loop to start from ”2”, but this time with our new update function and an effect handler. Let’s enter the same `.up`s and `.down`s as last time and see what happens:
+Like last time it sets up the loop to start from “2”, but this time with our new update function and an effect handler. Let’s enter the same `.up`s and `.down`s as last time and see what happens:
 
 
 ```swift

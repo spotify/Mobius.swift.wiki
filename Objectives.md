@@ -33,7 +33,7 @@ Mutable state makes programs hard to understand, because it introduces the notio
 ## Testability
 We believe having a great set of tests for your code is one of the best ways to ensure you can be productive when coding, because great tests quickly give you feedback about mistakes made when you evolve your code. Great tests are characterised by:
 
-- Short run times to get quick feedback cycles – subsecond is ideal. 
+- Short run times to get quick feedback cycles – subsecond is ideal.
 
 - Small scope for errors => more precise reporting of what’s broken. When something breaks, it should be obvious where in the system it broke.
 

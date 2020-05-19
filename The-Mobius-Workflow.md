@@ -96,7 +96,7 @@ Now that you have established all the necessary details that are required to wri
 
 Building an Update function comprises the following steps:
 
-1. Think of a scenario that your tests need to cover, eg.
+1. Think of a scenario that your tests need to cover, e.g.
 > **given** that the user is offline
 >
 > **when** the login button is clicked
