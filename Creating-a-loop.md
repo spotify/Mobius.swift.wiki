@@ -106,7 +106,7 @@ Since we now have an effect, we need an Effect Handler. When an Update function 
 
 There are several ways to define an Effect Handler, but for most use cases the preferred way is to use `EffectRouter`. This lets you describe – again, declaratively – _routes_ from effects to objects or functions that handle those effects.
 
-Our `. reportErrorNegative` is a “fire-and-forget” effect, which can be handled by a simple function from `Void` to `Void`:
+Our `.reportErrorNegative` is a “fire-and-forget” effect, which can be handled by a simple function from `Void` to `Void`:
 
 ```swift
 func handleReportErrorNegative() {
@@ -121,7 +121,7 @@ let effectHandler = EffectRouter<MyEffect, MyEvent>()
     .asConnectable
 ```
 
-> The `asConnectable` property converts the effect router to a `Connectable<MyEffect, MyEvent>`, which is the fundamental form of an effect handler. Writing a `Connectable` by hand is unnecessarily cumbersome for most effect handlers, which is why we prefer `EventRouter`.
+> The `asConnectable` property converts the effect router to a `Connectable<MyEffect, MyEvent>`, which is the fundamental form of an effect handler. Writing a `Connectable` by hand is unnecessarily cumbersome for most effect handlers, which is why we prefer `EffectRouter`.
 
 Now, armed with our new update function and effect handler, we’re ready to set up the loop again:
 
