@@ -24,7 +24,7 @@ let loop = Mobius.loop(update: update, effectHandler: effectHandler)
 ```
 
 ### `withEventSource`
-The `EventSource` of your program is supposed to be used for external events (see [Events in depth](Event) for more details). If you have multiple external event sources, they must be merged into a single EventSource before being hooked with with Mobius (for example, using `CompositeEventSourceBuilder`).
+The `EventSource` of your program is supposed to be used for external events (see [Events in depth](Event) for more details). If you have multiple external event sources, they must be merged into a single EventSource before being hooked into Mobius (for example, using `CompositeEventSourceBuilder`).
 
 Consider an event source as an effect handler without incoming effect objects and that just emits events on its own. Basically an event source lets the loop listen to external signals, for example network connectivity changes or timer ticks. UI events should not be sent to the loop via the event source, but instead from the outside of the loop through `MobiusLoop.dispatchEvent()`. It is possible to send UI events through an event source, and once an event reaches the update function there is no difference between the origins of the events. However avoid sending UI events through the event source, as it is intended for external events only.
 
