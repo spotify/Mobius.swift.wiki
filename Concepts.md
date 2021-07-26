@@ -19,12 +19,12 @@ Events occur in and around the loop and act as triggers for state-changing busin
 - Responses from backend services.
 - System events like changes in network availability.
 
-Events in Mobius expected to be [immutable](Immutability), and are usually implemented as enums in Swift.
+Events in Mobius expected to be [value-semantic](Value Semantics), and are usually implemented as enums in Swift.
 
 Events often have different payloads (or no payload). So a `.queryUpdated` event almost certainly has the actual query string attached, whereas a `.clearHistory` event probably doesn’t need any payload. A `.searchResultReceived` event includes the response from the search backend, and so on.
 
 ## Model
-The model is an immutable representation of the loop’s state from a business logic perspective – that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
+The model is a [value-semantic](Value Semantics) representation of the loop’s state from a business logic perspective – that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
 
 What’s presented in the UI should be derivable from the model, but it doesn’t have to be identical. So concatenated strings, formatted dates, etc., don’t need to be included in the model. Instead they can be calculated when the UI is updated.
 
@@ -33,7 +33,7 @@ What’s presented in the UI should be derivable from the model, but it doesn’
 ## Effect
 Sometimes, you need to change or fetch information that currently isn’t in the Model (for example, data that resides in a backend service). You do this in Mobius with Effects. The term “Effect” was chosen because it is similar to “[side effect](https://en.wikipedia.org/wiki/Side_effect_(computer_science))”.
 
-“Effect” in Mobius is a *description* of a desired impure function invocation, not the invocation itself. You can think of it as a statement that “I want to send a search request with the query string ‘foo’”, and not than an invocation of `api.search("foo")`. We sometimes distinguish between Effect description (immutable messages) and Effect execution (making the desired Effect actually happen).
+“Effect” in Mobius is a *description* of a desired impure function invocation, not the invocation itself. You can think of it as a statement that “I want to send a search request with the query string ‘foo’”, and not than an invocation of `api.search("foo")`. We sometimes distinguish between Effect description (value-semantic messages) and Effect execution (making the desired Effect actually happen).
 
 The difference between Events and Effects is that Events are external things that happen and are inputs to the Mobius loop, whereas Effects are outputs from the Mobius loop; things the loop wants to do in the outside world. 
 
