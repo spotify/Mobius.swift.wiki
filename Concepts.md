@@ -19,12 +19,12 @@ Events occur in and around the loop and act as triggers for state-changing busin
 - Responses from backend services.
 - System events like changes in network availability.
 
-Events in Mobius expected to be [value-semantic](Value Semantics), and are usually implemented as enums in Swift.
+Events in Mobius expected to be [value-semantic](Value-Semantics), and are usually implemented as enums in Swift.
 
 Events often have different payloads (or no payload). So a `.queryUpdated` event almost certainly has the actual query string attached, whereas a `.clearHistory` event probably doesn’t need any payload. A `.searchResultReceived` event includes the response from the search backend, and so on.
 
 ## Model
-The model is a [value-semantic](Value Semantics) representation of the loop’s state from a business logic perspective – that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
+The model is a [value-semantic](Value-Semantics) representation of the loop’s state from a business logic perspective – that is, decoupled from the UI. The Model and the Event must contain all the data that the Update function needs in order to make decisions when an Event happens, since the Update function must be pure and therefore cannot read state externally.
 
 What’s presented in the UI should be derivable from the model, but it doesn’t have to be identical. So concatenated strings, formatted dates, etc., don’t need to be included in the model. Instead they can be calculated when the UI is updated.
 
