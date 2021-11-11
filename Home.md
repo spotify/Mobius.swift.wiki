@@ -1,4 +1,4 @@
-![](https://github.com/spotify/mobius/wiki/mobius-logo.png)
+![](https://github.com/spotify/Mobius.swift/wiki/mobius-logo.svg)
 
 Mobius is a functional reactive framework for managing state evolution and side-effects.
 
